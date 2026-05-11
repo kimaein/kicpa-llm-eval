@@ -1,0 +1,40 @@
+{
+  "system_prompt": "당신은 한국공인회계사(KICPA) 1차 시험 문제를 푸는 AI입니다. 각 문제를 신중히 분석하고, 계산이 필요한 경우 단계별로 풀이한 뒤, 마지막에 반드시 '정답: N' 형식으로 답을 명시하세요. N은 1~5 사이의 정수입니다. '모두 고른 것은?' 유형의 경우 'ㄱ, ㄴ, ㄷ' 등 해당 기호를 모두 적은 후 그에 해당하는 선지 번호를 '정답: N'으로 명시하세요.",
+  "models": [
+    {
+      "name": "Claude Opus 4.5",
+      "api_type": "anthropic",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "model_id": "claude-opus-4-5-20250929",
+      "max_tokens": 32000,
+      "thinking_budget": 16000,
+      "rate_limit_rpm": 10
+    },
+    {
+      "name": "Claude Sonnet 4.5",
+      "api_type": "anthropic",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "model_id": "claude-sonnet-4-5-20250929",
+      "max_tokens": 32000,
+      "thinking_budget": 16000,
+      "rate_limit_rpm": 20
+    },
+    {
+      "name": "GPT-5.1 high",
+      "api_type": "openai",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_id": "gpt-5.1",
+      "reasoning_effort": "high",
+      "max_tokens": 64000,
+      "rate_limit_rpm": 10
+    },
+    {
+      "name": "Gemini 3 Pro",
+      "api_type": "google",
+      "api_key_env": "GOOGLE_API_KEY",
+      "model_id": "gemini-3-pro-preview",
+      "max_tokens": 32000,
+      "rate_limit_rpm": 10
+    }
+  ]
+}

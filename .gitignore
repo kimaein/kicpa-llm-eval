@@ -1,0 +1,40 @@
+# 문제 데이터 (저작권)
+problems/
+
+# 환경 설정 (API 키 보호)
+.env
+config.json
+
+# 결과 파일은 일단 추적하되 너무 커지면 별도 정리
+# results/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
