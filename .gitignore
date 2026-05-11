@@ -22,6 +22,9 @@ ENV/
 .pytest_cache/
 .mypy_cache/
 
+# Claude Code memory
+.claude/
+
 # IDE
 .vscode/
 .idea/
