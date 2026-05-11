@@ -15,7 +15,7 @@ import json
 import os
 import time
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field, fields, asdict
 from pathlib import Path
 from typing import Any
 
@@ -90,6 +90,14 @@ class ModelConfig:
     thinking_budget: int | None = None
     reasoning_effort: str | None = None  # OpenAI: "low" | "medium" | "high"
     temperature: float | None = None
+    price_input_1m: float = 0.0   # USD per 1M input tokens
+    price_output_1m: float = 0.0  # USD per 1M output tokens
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "ModelConfig":
+        """@brief config.json 딕셔너리에서 생성 (알 수 없는 키 무시)"""
+        valid = {f.name for f in fields(cls)}
+        return cls(**{k: v for k, v in d.items() if k in valid})
 
 
 @dataclass
@@ -102,6 +110,8 @@ class APIResponse:
     error: str = ""
     input_tokens: int = 0
     output_tokens: int = 0
+    thinking_tokens: int = 0
+    cost_usd: float = 0.0
     elapsed_seconds: float = 0.0
 
 
@@ -135,9 +145,9 @@ class APIClient(ABC):
     def _build_user_text(self, question: Question, base_dir: Path) -> str:
         """@brief 모델에 보낼 사용자 메시지 텍스트 구성"""
         body = question.load_text(base_dir)
-        # 이미지가 있는 경우 위치 안내
         if question.image_paths:
             body = f"[참고: 본 문제에는 {len(question.image_paths)}개의 이미지가 첨부되어 있습니다.]\n\n{body}"
+        body += "\n\n마지막에 반드시 '정답: N' 형식(N은 1~5 중 하나)으로 최종 답을 명시하세요."
         return body
 
 
@@ -186,17 +196,27 @@ class AnthropicClient(APIClient):
         try:
             resp = self.client.messages.create(**kwargs)
             elapsed = time.time() - start
-            # text 블록만 추출 (thinking 블록은 제외)
             raw = "".join(
                 block.text for block in resp.content if block.type == "text"
             )
+            thinking_chars = sum(
+                len(block.thinking) for block in resp.content
+                if block.type == "thinking" and hasattr(block, "thinking")
+            )
+            # Anthropic: thinking tokens not exposed separately; estimate ~4 chars/token
+            thinking_tok = thinking_chars // 4
+            in_tok = resp.usage.input_tokens
+            out_tok = resp.usage.output_tokens
+            cost = (in_tok * self.config.price_input_1m + out_tok * self.config.price_output_1m) / 1_000_000
             return APIResponse(
                 question_number=question.number,
                 model_name=self.config.name,
                 success=True,
                 raw_response=raw,
-                input_tokens=resp.usage.input_tokens,
-                output_tokens=resp.usage.output_tokens,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                thinking_tokens=thinking_tok,
+                cost_usd=cost,
                 elapsed_seconds=elapsed,
             )
         except Exception as e:
@@ -256,13 +276,17 @@ class OpenAIClient(APIClient):
             resp = self.client.chat.completions.create(**kwargs)
             elapsed = time.time() - start
             raw = resp.choices[0].message.content or ""
+            in_tok = resp.usage.prompt_tokens
+            out_tok = resp.usage.completion_tokens
+            cost = (in_tok * self.config.price_input_1m + out_tok * self.config.price_output_1m) / 1_000_000
             return APIResponse(
                 question_number=question.number,
                 model_name=self.config.name,
                 success=True,
                 raw_response=raw,
-                input_tokens=resp.usage.prompt_tokens,
-                output_tokens=resp.usage.completion_tokens,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                cost_usd=cost,
                 elapsed_seconds=elapsed,
             )
         except Exception as e:
@@ -313,13 +337,17 @@ class GoogleClient(APIClient):
             )
             elapsed = time.time() - start
             usage = resp.usage_metadata
+            in_tok = getattr(usage, "prompt_token_count", 0) or 0
+            out_tok = getattr(usage, "candidates_token_count", 0) or 0
+            cost = (in_tok * self.config.price_input_1m + out_tok * self.config.price_output_1m) / 1_000_000
             return APIResponse(
                 question_number=question.number,
                 model_name=self.config.name,
                 success=True,
                 raw_response=resp.text or "",
-                input_tokens=getattr(usage, "prompt_token_count", 0) or 0,
-                output_tokens=getattr(usage, "candidates_token_count", 0) or 0,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                cost_usd=cost,
                 elapsed_seconds=elapsed,
             )
         except Exception as e:
@@ -376,7 +404,7 @@ class KICPASolver:
             cfg = json.load(f)
         self.system_prompt: str = cfg["system_prompt"]
         self.model_configs: list[ModelConfig] = [
-            ModelConfig(**m) for m in cfg["models"]
+            ModelConfig.from_dict(m) for m in cfg["models"]
         ]
 
     def list_models(self) -> list[str]:
@@ -426,6 +454,11 @@ class KICPASolver:
             for q in tqdm(questions, desc=f"  {cfg.name}"):
                 resp = client.send_request(q, self.problems_dir.parent)
                 responses.append(resp)
+
+            total_cost = sum(r.cost_usd for r in responses)
+            total_in = sum(r.input_tokens for r in responses)
+            total_out = sum(r.output_tokens for r in responses)
+            print(f"  tokens: {total_in:,} in / {total_out:,} out | cost: ${total_cost:.4f}")
 
             self._save_results(cfg.name, subject, section, responses)
 

@@ -1,40 +1,134 @@
 {
-  "system_prompt": "당신은 한국공인회계사(KICPA) 1차 시험 문제를 푸는 AI입니다. 각 문제를 신중히 분석하고, 계산이 필요한 경우 단계별로 풀이한 뒤, 마지막에 반드시 '정답: N' 형식으로 답을 명시하세요. N은 1~5 사이의 정수입니다. '모두 고른 것은?' 유형의 경우 'ㄱ, ㄴ, ㄷ' 등 해당 기호를 모두 적은 후 그에 해당하는 선지 번호를 '정답: N'으로 명시하세요.",
+  "_comment": "config.json으로 복사 후 사용. API 키는 .env 파일에 설정.",
+  "system_prompt": "",
   "models": [
     {
-      "name": "Claude Opus 4.5",
+      "name": "Claude Opus 4.7 (thinking)",
       "api_type": "anthropic",
       "api_key_env": "ANTHROPIC_API_KEY",
-      "model_id": "claude-opus-4-5-20250929",
+      "model_id": "claude-opus-4-7-20250514",
       "max_tokens": 32000,
       "thinking_budget": 16000,
-      "rate_limit_rpm": 10
+      "rate_limit_rpm": 5,
+      "price_input_1m": 15.0,
+      "price_output_1m": 75.0
     },
     {
-      "name": "Claude Sonnet 4.5",
+      "name": "Claude Sonnet 4.6 (thinking)",
       "api_type": "anthropic",
       "api_key_env": "ANTHROPIC_API_KEY",
-      "model_id": "claude-sonnet-4-5-20250929",
+      "model_id": "claude-sonnet-4-6",
       "max_tokens": 32000,
-      "thinking_budget": 16000,
-      "rate_limit_rpm": 20
+      "thinking_budget": 10000,
+      "rate_limit_rpm": 20,
+      "price_input_1m": 3.0,
+      "price_output_1m": 15.0
     },
     {
-      "name": "GPT-5.1 high",
+      "name": "Claude Haiku 4.5",
+      "api_type": "anthropic",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "model_id": "claude-haiku-4-5-20251001",
+      "max_tokens": 16000,
+      "rate_limit_rpm": 50,
+      "price_input_1m": 0.8,
+      "price_output_1m": 4.0
+    },
+    {
+      "name": "o3 (high)",
       "api_type": "openai",
       "api_key_env": "OPENAI_API_KEY",
-      "model_id": "gpt-5.1",
+      "model_id": "o3",
       "reasoning_effort": "high",
-      "max_tokens": 64000,
-      "rate_limit_rpm": 10
+      "max_tokens": 100000,
+      "rate_limit_rpm": 10,
+      "price_input_1m": 10.0,
+      "price_output_1m": 40.0
     },
     {
-      "name": "Gemini 3 Pro",
+      "name": "o4-mini (high)",
+      "api_type": "openai",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_id": "o4-mini",
+      "reasoning_effort": "high",
+      "max_tokens": 100000,
+      "rate_limit_rpm": 20,
+      "price_input_1m": 1.1,
+      "price_output_1m": 4.4
+    },
+    {
+      "name": "GPT-4o",
+      "api_type": "openai",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_id": "gpt-4o-2024-11-20",
+      "max_tokens": 16000,
+      "rate_limit_rpm": 30,
+      "price_input_1m": 2.5,
+      "price_output_1m": 10.0
+    },
+    {
+      "name": "GPT-4o mini",
+      "api_type": "openai",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_id": "gpt-4o-mini",
+      "max_tokens": 16000,
+      "rate_limit_rpm": 60,
+      "price_input_1m": 0.15,
+      "price_output_1m": 0.6
+    },
+    {
+      "name": "Gemini 2.5 Pro",
       "api_type": "google",
       "api_key_env": "GOOGLE_API_KEY",
-      "model_id": "gemini-3-pro-preview",
+      "model_id": "gemini-2.5-pro-preview-05-06",
       "max_tokens": 32000,
-      "rate_limit_rpm": 10
+      "rate_limit_rpm": 10,
+      "price_input_1m": 1.25,
+      "price_output_1m": 10.0
+    },
+    {
+      "name": "Gemini 2.5 Flash",
+      "api_type": "google",
+      "api_key_env": "GOOGLE_API_KEY",
+      "model_id": "gemini-2.5-flash-preview-04-17",
+      "max_tokens": 32000,
+      "rate_limit_rpm": 30,
+      "price_input_1m": 0.075,
+      "price_output_1m": 0.3
+    },
+    {
+      "name": "DeepSeek V3",
+      "api_type": "openai",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "model_id": "deepseek-chat",
+      "base_url": "https://api.deepseek.com/v1",
+      "max_tokens": 16000,
+      "rate_limit_rpm": 20,
+      "price_input_1m": 0.27,
+      "price_output_1m": 1.1
+    },
+    {
+      "name": "DeepSeek R1",
+      "api_type": "openai",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "model_id": "deepseek-reasoner",
+      "base_url": "https://api.deepseek.com/v1",
+      "max_tokens": 32000,
+      "rate_limit_rpm": 10,
+      "price_input_1m": 0.55,
+      "price_output_1m": 2.19
+    },
+    {
+      "name": "Grok 3 (thinking)",
+      "api_type": "openai",
+      "api_key_env": "XAI_API_KEY",
+      "model_id": "grok-3-mini-beta",
+      "base_url": "https://api.x.ai/v1",
+      "reasoning_effort": "high",
+      "max_tokens": 32000,
+      "rate_limit_rpm": 10,
+      "price_input_1m": 0.3,
+      "price_output_1m": 0.5
     }
   ]
 }

@@ -1,0 +1,297 @@
+[
+  {
+    "model": "Claude Haiku 4.5",
+    "subject": "회계학",
+    "section": "재무회계",
+    "total_questions": 35,
+    "correct_count": 15,
+    "total_points": 70.0,
+    "earned_points": 30.0,
+    "accuracy": 0.42857142857142855,
+    "cost_usd": 0.15805600000000003,
+    "total_input_tokens": 25765,
+    "total_output_tokens": 34361,
+    "per_question": [
+      {
+        "number": 1,
+        "correct_answer": 3,
+        "extracted_answer": 3,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 2,
+        "correct_answer": 5,
+        "extracted_answer": 3,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 3,
+        "correct_answer": 2,
+        "extracted_answer": 4,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 4,
+        "correct_answer": 3,
+        "extracted_answer": 2,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 5,
+        "correct_answer": 4,
+        "extracted_answer": 4,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 6,
+        "correct_answer": 1,
+        "extracted_answer": 3,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 7,
+        "correct_answer": 4,
+        "extracted_answer": 5,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 8,
+        "correct_answer": 1,
+        "extracted_answer": 4,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 9,
+        "correct_answer": 5,
+        "extracted_answer": 5,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 10,
+        "correct_answer": 4,
+        "extracted_answer": 2,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 11,
+        "correct_answer": 3,
+        "extracted_answer": 3,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 12,
+        "correct_answer": 4,
+        "extracted_answer": 4,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 13,
+        "correct_answer": 5,
+        "extracted_answer": 5,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 14,
+        "correct_answer": 2,
+        "extracted_answer": 2,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 15,
+        "correct_answer": 3,
+        "extracted_answer": 3,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 16,
+        "correct_answer": 5,
+        "extracted_answer": 5,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 17,
+        "correct_answer": 1,
+        "extracted_answer": 3,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 18,
+        "correct_answer": 4,
+        "extracted_answer": 5,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 19,
+        "correct_answer": 1,
+        "extracted_answer": 1,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 20,
+        "correct_answer": 3,
+        "extracted_answer": 3,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 21,
+        "correct_answer": 2,
+        "extracted_answer": 5,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 22,
+        "correct_answer": 1,
+        "extracted_answer": 2,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 23,
+        "correct_answer": 2,
+        "extracted_answer": 5,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 24,
+        "correct_answer": 3,
+        "extracted_answer": 3,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 25,
+        "correct_answer": 2,
+        "extracted_answer": 1,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 26,
+        "correct_answer": 3,
+        "extracted_answer": 2,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 27,
+        "correct_answer": 2,
+        "extracted_answer": 4,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 28,
+        "correct_answer": 5,
+        "extracted_answer": 5,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 29,
+        "correct_answer": 1,
+        "extracted_answer": 2,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 30,
+        "correct_answer": 4,
+        "extracted_answer": 5,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 31,
+        "correct_answer": 4,
+        "extracted_answer": 3,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 32,
+        "correct_answer": 3,
+        "extracted_answer": 3,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      },
+      {
+        "number": 33,
+        "correct_answer": 1,
+        "extracted_answer": 2,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 34,
+        "correct_answer": 5,
+        "extracted_answer": 2,
+        "is_correct": false,
+        "points": 2.0,
+        "earned": 0.0
+      },
+      {
+        "number": 35,
+        "correct_answer": 2,
+        "extracted_answer": 2,
+        "is_correct": true,
+        "points": 2.0,
+        "earned": 2.0
+      }
+    ]
+  }
+]

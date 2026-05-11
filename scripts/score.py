@@ -19,12 +19,13 @@ from pathlib import Path
 # Answer extraction
 # ============================================================================
 
-# "정답: 3" / "Answer: ③" / "최종 답: 3"
+# "정답: 3" / "Answer: ③" / "최종 답: 3" / "정답: **③**" (bold markdown 포함)
+_MD_OPT = r"\*{0,2}\s*"  # optional markdown bold prefix
 _FINAL_ANSWER_PATTERNS = [
-    r"정\s*답\s*[:：]\s*([①-⑤1-5])",
-    r"최종\s*답\s*[:：]?\s*([①-⑤1-5])",
-    r"Answer\s*[:：]\s*([①-⑤1-5])",
-    r"답\s*[:：]\s*([①-⑤1-5])",
+    rf"정\s*답\s*[:：]\s*{_MD_OPT}([①-⑤1-5])",
+    rf"최종\s*답\s*[:：]?\s*{_MD_OPT}([①-⑤1-5])",
+    rf"Answer\s*[:：]\s*{_MD_OPT}([①-⑤1-5])",
+    rf"답\s*[:：]\s*{_MD_OPT}([①-⑤1-5])",
 ]
 
 # ㄱㄴㄷ 처리용
@@ -95,6 +96,9 @@ class ScoreReport:
     total_points: float
     earned_points: float
     accuracy: float  # 0~1
+    cost_usd: float
+    total_input_tokens: int
+    total_output_tokens: int
     per_question: list[QuestionResult]
 
 
@@ -122,6 +126,9 @@ def score_results(
     correct_count = 0
     total_points = 0.0
     earned_points = 0.0
+    cost_usd = 0.0
+    total_in_tok = 0
+    total_out_tok = 0
 
     for resp in results["responses"]:
         q_meta = meta_by_num.get(resp["question_number"])
@@ -131,6 +138,10 @@ def score_results(
         correct = q_meta["correct_answer"]
         points = float(q_meta.get("points", 2.5))
         total_points += points
+
+        cost_usd += resp.get("cost_usd", 0.0)
+        total_in_tok += resp.get("input_tokens", 0)
+        total_out_tok += resp.get("output_tokens", 0)
 
         if not resp.get("success"):
             per_q.append(QuestionResult(
@@ -171,6 +182,9 @@ def score_results(
         total_points=total_points,
         earned_points=earned_points,
         accuracy=correct_count / len(per_q) if per_q else 0.0,
+        cost_usd=cost_usd,
+        total_input_tokens=total_in_tok,
+        total_output_tokens=total_out_tok,
         per_question=per_q,
     )
 
@@ -231,7 +245,9 @@ def _print_report(r: ScoreReport) -> None:
     print(
         f"\n[{r.model}] {r.subject} - {r.section}: "
         f"{r.correct_count}/{r.total_questions} ({pct:.1f}%) "
-        f"| {r.earned_points:.1f}/{r.total_points:.1f}점"
+        f"| {r.earned_points:.1f}/{r.total_points:.1f}점 "
+        f"| ${r.cost_usd:.4f} "
+        f"| tokens: {r.total_input_tokens:,}in/{r.total_output_tokens:,}out"
     )
 
 
