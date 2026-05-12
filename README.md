@@ -2,8 +2,6 @@
 
 한국공인회계사(KICPA) 1차 시험을 여러 LLM에게 풀게 하여 모델 성능을 비교하는 프로젝트.
 
-> Inspired by [hehee9/2026-CSAT](https://github.com/hehee9/2026-CSAT) (2026 수능 LLM 풀이 결과)
-
 ## 평가 대상
 
 - **시험**: KICPA 1차
